@@ -1,0 +1,89 @@
+CORREÇÕES APLICADAS — Estoque Z4 (31/07/2026)
+================================================================
+BUGS
+ 1. GRAVE: a função iniciar_backfill tinha perdido a linha "def" (o corpo
+    ficou colado dentro de ver_log). Consequências corrigidas:
+      • botão "Carregar localização e saldo" voltou a funcionar;
+      • o preenchimento automático de saldo/localização/vínculo pai-variação
+        após cada sincronização voltou a rodar (923 de 1093 peças estavam
+        sem saldo no cache por causa disso);
+      • abrir "Ver log" não dispara mais processo fantasma.
+ 2. Mensagens de erro que nunca apareciam (leitura de saldo, troca de
+    localização, ver cadastro, login): corrigido o lambda que perdia o "e".
+    O sintoma "Lendo saldo atual no Tiny…" para sempre era isso.
+ 3. "Lançar movimento" não respondia se o saldo ainda não tinha sido lido
+    (Entrada/Balanço). Agora mostra "(não lido)" e funciona.
+ 4. Corrida ao clicar rápido em vários produtos: a resposta atrasada de um
+    produto podia sobrescrever o saldo/depósitos do outro — a trava de
+    "nunca zerar" podia validar com saldo errado. Agora cada seleção tem
+    um número de geração e respostas velhas são descartadas.
+ 5. Lista principal cortava em 500 produtos (de 1093) sem avisar. Limite
+    ampliado para 5000.
+ 6. Produto excluído no Tiny ficava para sempre no cache dando erro 404.
+    A sincronização agora remove o que sumiu (só com listagem completa).
+ 7. Linha vermelha (saldo zero) não voltava ao normal quando a peça era
+    reabastecida no refresh da busca.
+ 8. Porta 8123 ocupada no login: mensagem clara em vez de falha silenciosa.
+ 9. Login OAuth aceita mais de uma requisição (favicon não atrapalha mais).
+10. Sessão expirada: mensagem clara "reconecte" em vez de erro de OAuth.
+11. SQLite em modo WAL + busy_timeout (evita "database is locked").
+MELHORIAS VISUAIS
+12. Variações agora aparecem EXPANDIDAS sob o produto pai (não "somem").
+13. Janelas de JSON e log: rolagem horizontal + texto protegido; log com
+    botão Limpar funcionando no novo visor.
+14. Campo de preço desabilitado com cor certa no tema escuro.
+15. Nome do produto sem corte de 30 letras nas listas de lote.
+
+Basta substituir estoque_z4.py e tiny_api.py na pasta do programa.
+O config_estoque_z4.json e o estoque_z4.db atuais continuam valendo.
+
+VISUAL (2ª rodada — 31/07/2026)
+================================================================
+16. Polimento geral do visual:
+    • Abas com ícones e tamanho ajustado (todas as 6 cabem na janela);
+    • Paleta de cores refinada (claro e escuro);
+    • Tema escuro 100%: barras de rolagem, bordas de tabela/campos e
+      caixa de depósito agora seguem o tema (antes ficavam brancas);
+    • Botões de apagar (Limpar/Descartar) em vermelho discreto;
+    • Linhas da tabela mais altas e cabeçalho mais espaçado;
+    • Fonte adaptável (Segoe UI no Windows, com reserva em outros sistemas);
+    • Janela um pouco maior por padrão (1100x730).
+
+3ª RODADA (31/07/2026) — localização e estoque em TODAS as abas
+================================================================
+17. As buscas de "Movimentar em lote" e "Localização em lote" ganharam as
+    colunas Localização e Físico — agora as 4 abas mostram localização e
+    estoque automaticamente (Movimentar estoque e Localizações já tinham).
+18. O recarregamento automático da lista NÃO perde mais a sua seleção nem
+    a posição da rolagem (antes a tabela "pulava para o topo" sozinha e
+    desmarcava a peça selecionada).
+19. O preenchimento automático de saldos/localizações agora segue a ordem
+    da lista (de cima para baixo) e mostra o progresso com porcentagem na
+    barra de status — dá para usar o programa normalmente enquanto roda.
+20. O saldo lido aparece na tela mesmo se a gravação no cache falhar por
+    um instante (a tela nunca fica em branco por causa do banco local).
+
+IMPORTANTE — por que as colunas apareceram vazias:
+O bug antigo (item 1) deixou de preencher o cache por semanas — no seu
+banco havia ~900 peças SEM saldo salvo. Na primeira execução da versão
+corrigida, o programa refaz esse preenchimento sozinho, no ritmo máximo
+que a API do Tiny permite (~60 consultas/min) — leva de 20 a 30 minutos
+UMA única vez, preenchendo a lista de cima para baixo. Depois disso os
+valores ficam salvos e aparecem na hora. Se quiser forçar uma recarga
+completa, use o botão "Carregar localização e saldo" na aba Localizações.
+
+4ª RODADA (31/07/2026) — saldos de TODOS os produtos de uma vez
+================================================================
+21. Novo: campo "Token API v2 (saldos)" na aba Configurações. Com ele
+    preenchido, o programa baixa o saldo (e localização) de TODOS os
+    produtos EM MASSA — 100 por página, alguns segundos no total — em vez
+    de consultar peça por peça. E a cada sincronização (5 em 5 min) ele
+    baixa só o que mudou, mantendo a lista sempre atualizada sozinha.
+    Como gerar o token: no Tiny/Olist › Configurações › API ›
+    Todas as APIs › Gerar token (API 2.0). Cole no campo, Salvar e
+    Sincronizar agora.
+    • Sem o token, o programa continua funcionando como antes (busca
+      peça por peça, mais lento na primeira vez).
+    • A leitura em massa é SOMENTE LEITURA, como toda a sincronização.
+22. Ao concluir a sincronização, as buscas das abas de lote também são
+    atualizadas automaticamente.

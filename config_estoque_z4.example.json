@@ -1,0 +1,12 @@
+{
+  "client_id": "",
+  "client_secret": "",
+  "redirect_uri": "http://localhost:8123/callback",
+  "operador": "",
+  "tema": "claro",
+  "token_v2": "",
+  "saldos_v2_ultima": "",
+  "access_token": "",
+  "refresh_token": "",
+  "access_token_expira_em": 0.0
+}
