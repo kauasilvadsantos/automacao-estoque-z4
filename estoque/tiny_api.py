@@ -1,7 +1,4 @@
-"""
-tiny_api.py
------------
-Cliente Tiny (API V3) dedicado ao app de ESTOQUE da Z4.
+"""Cliente Tiny (API V3) dedicado ao app de ESTOQUE da Z4.
 Autossuficiente: faz a conexão OAuth do zero (inclusive o login pelo navegador)
 e guarda o token num arquivo PRÓPRIO (config_estoque_z4.json).
 
@@ -37,7 +34,7 @@ API2_ESTOQUE_URLS = (
 def _base_dir() -> str:
     if getattr(sys, "frozen", False):          # rodando como .exe (PyInstaller)
         return os.path.dirname(sys.executable)
-    return os.path.dirname(os.path.abspath(__file__))
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 CONFIG_PATH = os.path.join(_base_dir(), "config_estoque_z4.json")
