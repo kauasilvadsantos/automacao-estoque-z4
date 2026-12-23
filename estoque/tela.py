@@ -1529,7 +1529,7 @@ def main() -> None:
         ttk.Button(rod, text="Copiar tudo", style="Accent.TButton", command=copiar).pack(side="left")
         ttk.Button(rod, text="Limpar log", style="Danger.TButton", command=limpar).pack(side="left", padx=8)
         ttk.Label(rod, style="Muted.TLabel",
-                  text="Copie e me mande para eu ver o que o Tiny respondeu.").pack(side="left", padx=8)
+                  text="Copie para conferir o que o Tiny respondeu.").pack(side="left", padx=8)
 
     # =========================================================
     # BACKFILL — preenche saldo, localização e vínculo pai/variação
