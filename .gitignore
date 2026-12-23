@@ -10,3 +10,5 @@ config_estoque_z4.json
 *.sqlite*
 *.log
 log_*.txt
+
+.pytest_cache/
