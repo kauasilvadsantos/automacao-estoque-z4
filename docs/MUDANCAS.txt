@@ -5,7 +5,7 @@ BUGS
     ficou colado dentro de ver_log). Consequências corrigidas:
       • botão "Carregar localização e saldo" voltou a funcionar;
       • o preenchimento automático de saldo/localização/vínculo pai-variação
-        após cada sincronização voltou a rodar (923 de 1093 peças estavam
+        após cada sincronização voltou a rodar (a maior parte das peças estava
         sem saldo no cache por causa disso);
       • abrir "Ver log" não dispara mais processo fantasma.
  2. Mensagens de erro que nunca apareciam (leitura de saldo, troca de
@@ -17,7 +17,7 @@ BUGS
     produto podia sobrescrever o saldo/depósitos do outro — a trava de
     "nunca zerar" podia validar com saldo errado. Agora cada seleção tem
     um número de geração e respostas velhas são descartadas.
- 5. Lista principal cortava em 500 produtos (de 1093) sem avisar. Limite
+ 5. Lista principal cortava em 500 produtos sem avisar. Limite
     ampliado para 5000.
  6. Produto excluído no Tiny ficava para sempre no cache dando erro 404.
     A sincronização agora remove o que sumiu (só com listagem completa).

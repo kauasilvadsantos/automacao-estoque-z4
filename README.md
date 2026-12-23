@@ -1,39 +1,52 @@
-# Automação de Estoque Z4
+# Automação de Estoque
 
-Aplicativo desktop em Python para consultar e movimentar o estoque da Z4 Auto no Tiny/Olist, com localização de peças, cache SQLite e sincronização automática.
+Consulta e movimenta o estoque no Tiny/Olist sem abrir o ERP: acha a peça, mostra onde ela está e lança entrada, saída ou balanço, uma por uma ou em lote. Programa de Windows em Python, feito para a Z4 Auto Peças.
 
-## Funcionalidades
+## A regra que manda no programa: nunca zerar uma peça por engano
 
-- Consulta de produtos, saldos e localização física.
-- Entradas, saídas e balanços, incluindo lançamentos em lote e rascunhos locais.
-- Alteração da localização de produtos e consulta por código/SKU.
-- Autenticação OAuth2 na API v3; token v2 opcional para leitura de saldos em massa.
-- Sincronização automática de leitura a cada cinco minutos.
-- Confirmação antes de movimentações; bloqueio de balanço para zero e de saídas que resultariam em saldo zero ou negativo.
-- Temas claro e escuro e identificação do operador.
+- Balanço para zero e saída que zera o saldo são bloqueados.
+- Sem saber o saldo atual, a saída não passa.
+- Antes de escrever no Tiny, a tela mostra exatamente o que vai ser enviado e pede confirmação.
+- A sincronização automática, a cada 5 minutos, só lê.
 
-## Executar no Windows
+## O que faz
 
-Requer Python 3.10 ou superior, com Tkinter (incluído na instalação padrão do Python para Windows). O programa usa a biblioteca padrão, sem pacotes adicionais.
+- Busca por SKU, nome ou localização numa cópia local (SQLite), na hora.
+- Movimento e troca de localização em lote, com rascunho salvo sozinho.
+- Histórico dos lotes, com quem fez.
+- Tema claro e escuro.
 
-```powershell
+## Usar
+
+Precisa de Python 3.10 ou mais novo, no Windows. Não instala nada.
+
+```bash
 python estoque_z4.py
 ```
 
-Também é possível abrir `estoque_z4.bat`. Mantenha `tiny_api.py` na mesma pasta do programa.
+1. No Tiny, crie um aplicativo com a URL de retorno `http://localhost:8123/callback`.
+2. Em **Configurações**, informe Client ID e Client Secret e clique em **Conectar ao Tiny**.
+3. Sincronize a lista. O token da API v2 é opcional e acelera a leitura dos saldos.
 
-1. Abra a aba **Configurações** e informe o Client ID e o Client Secret do aplicativo cadastrado no Tiny.
-2. Configure a URI de retorno `http://localhost:8123/callback` também no aplicativo do Tiny e clique em **Conectar ao Tiny**.
-3. Sincronize a lista de produtos. O token v2 é opcional para acelerar a leitura de saldos.
-4. Confira a operação e o JSON mostrado antes de confirmar qualquer escrita no ERP.
+## Como está organizado
 
-`config_estoque_z4.example.json` contém somente campos vazios como referência. A configuração real, o banco `estoque_z4.db` e os logs são criados localmente e ignorados pelo Git.
+```
+estoque_z4.py       abre o programa
+estoque/
+  regras.py         a trava de nunca zerar e a leitura dos campos
+  banco.py          cópia local em SQLite
+  leitura.py        Tiny para a cópia local
+  tiny_api.py       API do Tiny e login
+  dialogos.py       janelas de confirmação
+  tela.py, tema.py  a janela e as cores
+tests/              testes das regras e da sincronização
+docs/MUDANCAS.txt   o que mudou em cada rodada
+```
 
-## Estrutura
+## Segurança
 
-- `estoque_z4.py`: interface, cache local e operações de estoque.
-- `tiny_api.py`: cliente HTTP e fluxo OAuth2.
-- `estoque_z4.bat`: inicialização no Windows.
-- `MUDANCAS.txt`: histórico de alterações fornecido com o projeto.
+Login, banco e logs ficam só no computador de quem usa e estão no `.gitignore`.
 
-Desenvolvido por Kauã Silva Santos. A publicação não inclui credenciais, produtos do banco local nem histórico operacional. Validação desta publicação: análise estática e compilação de sintaxe, sem executar movimentações no ERP.
+---
+
+Kauã Silva Santos
