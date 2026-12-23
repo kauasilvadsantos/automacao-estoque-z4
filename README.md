@@ -112,4 +112,6 @@ O acesso (`config_estoque_z4.json`), a cópia dos produtos (`estoque_z4.db`) e o
 
 ---
 
-Desenvolvido por Kauã Silva Santos
+Desenvolvido por [Kauã Silva Santos](https://kauasilvadsantos.github.io/portfolio/#estoque)
+
+[Portfólio](https://kauasilvadsantos.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/kau%C3%A3-santos-730109321/) · [Outros projetos](https://github.com/kauasilvadsantos)
